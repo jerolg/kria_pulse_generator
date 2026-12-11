@@ -1,23 +1,15 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xB3B736EA8DC30EBC",
+      "boundary_crc": "0xE35F1A580F9CE59A",
       "device": "xck26-sfvc784-2LV-c",
       "name": "pulse_gen_bd",
       "pfm_name": "gicm_udea:kr260_som:pulse_gen:1.0",
       "rev_ctrl_bd_flag": "RevCtrlBdOff",
       "synth_flow_mode": "None",
-      "tool_version": "2024.2",
-      "validated": "true"
+      "tool_version": "2024.2"
     },
     "design_tree": {
-      "CDC": {
-        "ADC_CDC": "",
-        "xlslice_1": "",
-        "xlslice_2": "",
-        "DAC_CDC": "",
-        "xlconstant_0": ""
-      },
       "xlslice_0": "",
       "dacMux": "",
       "clk_wiz_0": "",
@@ -66,57 +58,9 @@
         "left": "0",
         "right": "0"
       },
-      "adc_clk": {
-        "type": "clk",
-        "direction": "O",
-        "parameters": {
-          "CLK_DOMAIN": {
-            "value": "pulse_gen_bd_clk_wiz_0_0_clk_out1",
-            "value_src": "ip_prop"
-          },
-          "FREQ_HZ": {
-            "value": "49999500",
-            "value_src": "ip_prop"
-          },
-          "FREQ_TOLERANCE_HZ": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "PHASE": {
-            "value": "0.0",
-            "value_src": "ip_prop"
-          }
-        }
-      },
       "dac_clk": {
         "type": "clk",
-        "direction": "O",
-        "parameters": {
-          "CLK_DOMAIN": {
-            "value": "pulse_gen_bd_clk_wiz_0_0_clk_out1",
-            "value_src": "ip_prop"
-          },
-          "FREQ_HZ": {
-            "value": "49999500",
-            "value_src": "ip_prop"
-          },
-          "FREQ_TOLERANCE_HZ": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "INSERT_VIP": {
-            "value": "0",
-            "value_src": "default"
-          },
-          "PHASE": {
-            "value": "0.0",
-            "value_src": "ip_prop"
-          }
-        }
+        "direction": "O"
       },
       "dac_data": {
         "direction": "O",
@@ -126,281 +70,15 @@
       "led_0": {
         "direction": "O",
         "left": "0",
-        "right": "0",
-        "parameters": {
-          "PortType": {
-            "value": "undef",
-            "value_src": "ip_prop"
-          },
-          "PortType.PROP_SRC": {
-            "value": "false",
-            "value_src": "ip_prop"
-          }
-        }
-      },
-      "adc_data": {
-        "direction": "I",
-        "left": "13",
         "right": "0"
       },
       "led_1": {
         "direction": "O",
         "left": "0",
-        "right": "0",
-        "parameters": {
-          "PortType": {
-            "value": "undef",
-            "value_src": "ip_prop"
-          },
-          "PortType.PROP_SRC": {
-            "value": "false",
-            "value_src": "ip_prop"
-          }
-        }
+        "right": "0"
       }
     },
     "components": {
-      "CDC": {
-        "ports": {
-          "s_aresetn": {
-            "type": "rst",
-            "direction": "I"
-          },
-          "ps_clk": {
-            "type": "clk",
-            "direction": "I"
-          },
-          "adc_data": {
-            "direction": "I",
-            "left": "13",
-            "right": "0"
-          },
-          "dac_data": {
-            "direction": "O",
-            "left": "13",
-            "right": "0"
-          },
-          "dac_data_mux": {
-            "direction": "I",
-            "left": "13",
-            "right": "0"
-          },
-          "adc_data_dpp": {
-            "direction": "O",
-            "left": "13",
-            "right": "0"
-          },
-          "adc_valid": {
-            "direction": "O"
-          },
-          "m_aclk": {
-            "type": "clk",
-            "direction": "I"
-          }
-        },
-        "components": {
-          "ADC_CDC": {
-            "vlnv": "xilinx.com:ip:fifo_generator:13.2",
-            "ip_revision": "11",
-            "xci_name": "pulse_gen_bd_ADC_CDC_0",
-            "xci_path": "ip\\pulse_gen_bd_ADC_CDC_0\\pulse_gen_bd_ADC_CDC_0.xci",
-            "inst_hier_path": "CDC/ADC_CDC",
-            "parameters": {
-              "Clock_Type_AXI": {
-                "value": "Independent_Clock"
-              },
-              "FIFO_Implementation_axis": {
-                "value": "Independent_Clocks_Block_RAM"
-              },
-              "FIFO_Implementation_rach": {
-                "value": "Independent_Clocks_Distributed_RAM"
-              },
-              "FIFO_Implementation_rdch": {
-                "value": "Independent_Clocks_Builtin_FIFO"
-              },
-              "FIFO_Implementation_wach": {
-                "value": "Independent_Clocks_Distributed_RAM"
-              },
-              "FIFO_Implementation_wdch": {
-                "value": "Independent_Clocks_Builtin_FIFO"
-              },
-              "FIFO_Implementation_wrch": {
-                "value": "Independent_Clocks_Distributed_RAM"
-              },
-              "INTERFACE_TYPE": {
-                "value": "AXI_STREAM"
-              },
-              "Input_Depth_axis": {
-                "value": "16"
-              },
-              "TDATA_NUM_BYTES": {
-                "value": "2"
-              },
-              "TUSER_WIDTH": {
-                "value": "0"
-              }
-            }
-          },
-          "xlslice_1": {
-            "vlnv": "xilinx.com:ip:xlslice:1.0",
-            "ip_revision": "4",
-            "xci_name": "pulse_gen_bd_xlslice_1_0",
-            "xci_path": "ip\\pulse_gen_bd_xlslice_1_0\\pulse_gen_bd_xlslice_1_0.xci",
-            "inst_hier_path": "CDC/xlslice_1",
-            "parameters": {
-              "DIN_FROM": {
-                "value": "13"
-              },
-              "DIN_WIDTH": {
-                "value": "16"
-              },
-              "DOUT_WIDTH": {
-                "value": "14"
-              }
-            }
-          },
-          "xlslice_2": {
-            "vlnv": "xilinx.com:ip:xlslice:1.0",
-            "ip_revision": "4",
-            "xci_name": "pulse_gen_bd_xlslice_2_0",
-            "xci_path": "ip\\pulse_gen_bd_xlslice_2_0\\pulse_gen_bd_xlslice_2_0.xci",
-            "inst_hier_path": "CDC/xlslice_2",
-            "parameters": {
-              "DIN_FROM": {
-                "value": "13"
-              },
-              "DIN_WIDTH": {
-                "value": "28"
-              },
-              "DOUT_WIDTH": {
-                "value": "14"
-              }
-            }
-          },
-          "DAC_CDC": {
-            "vlnv": "xilinx.com:ip:fifo_generator:13.2",
-            "ip_revision": "11",
-            "xci_name": "pulse_gen_bd_DAC_CDC_0",
-            "xci_path": "ip\\pulse_gen_bd_DAC_CDC_0\\pulse_gen_bd_DAC_CDC_0.xci",
-            "inst_hier_path": "CDC/DAC_CDC",
-            "parameters": {
-              "Clock_Type_AXI": {
-                "value": "Independent_Clock"
-              },
-              "FIFO_Implementation_axis": {
-                "value": "Independent_Clocks_Block_RAM"
-              },
-              "FIFO_Implementation_rach": {
-                "value": "Independent_Clocks_Distributed_RAM"
-              },
-              "FIFO_Implementation_rdch": {
-                "value": "Independent_Clocks_Builtin_FIFO"
-              },
-              "FIFO_Implementation_wach": {
-                "value": "Independent_Clocks_Distributed_RAM"
-              },
-              "FIFO_Implementation_wdch": {
-                "value": "Independent_Clocks_Builtin_FIFO"
-              },
-              "FIFO_Implementation_wrch": {
-                "value": "Independent_Clocks_Distributed_RAM"
-              },
-              "INTERFACE_TYPE": {
-                "value": "AXI_STREAM"
-              },
-              "Input_Depth_axis": {
-                "value": "16"
-              },
-              "TDATA_NUM_BYTES": {
-                "value": "2"
-              },
-              "TUSER_WIDTH": {
-                "value": "0"
-              }
-            }
-          },
-          "xlconstant_0": {
-            "vlnv": "xilinx.com:ip:xlconstant:1.1",
-            "ip_revision": "9",
-            "xci_name": "pulse_gen_bd_xlconstant_0_0",
-            "xci_path": "ip\\pulse_gen_bd_xlconstant_0_0\\pulse_gen_bd_xlconstant_0_0.xci",
-            "inst_hier_path": "CDC/xlconstant_0"
-          }
-        },
-        "nets": {
-          "ADC_CDC_m_axis_tdata": {
-            "ports": [
-              "ADC_CDC/m_axis_tdata",
-              "xlslice_1/Din"
-            ]
-          },
-          "ADC_CDC_m_axis_tvalid": {
-            "ports": [
-              "ADC_CDC/m_axis_tvalid",
-              "adc_valid"
-            ]
-          },
-          "DAC_CDC_m_axis_tdata": {
-            "ports": [
-              "DAC_CDC/m_axis_tdata",
-              "xlslice_2/Din"
-            ]
-          },
-          "m_aclk_1": {
-            "ports": [
-              "m_aclk",
-              "DAC_CDC/m_aclk",
-              "ADC_CDC/s_aclk"
-            ]
-          },
-          "rst_ps8_0_99M_peripheral_aresetn": {
-            "ports": [
-              "s_aresetn",
-              "DAC_CDC/s_aresetn",
-              "ADC_CDC/s_aresetn"
-            ]
-          },
-          "s_axis_tdata_0_1": {
-            "ports": [
-              "adc_data",
-              "ADC_CDC/s_axis_tdata"
-            ]
-          },
-          "s_axis_tdata_1": {
-            "ports": [
-              "dac_data_mux",
-              "DAC_CDC/s_axis_tdata"
-            ]
-          },
-          "xlconstant_0_dout": {
-            "ports": [
-              "xlconstant_0/dout",
-              "DAC_CDC/s_axis_tvalid",
-              "DAC_CDC/m_axis_tready",
-              "ADC_CDC/s_axis_tvalid"
-            ]
-          },
-          "xlslice_1_Dout": {
-            "ports": [
-              "xlslice_1/Dout",
-              "adc_data_dpp"
-            ]
-          },
-          "xlslice_2_Dout": {
-            "ports": [
-              "xlslice_2/Dout",
-              "dac_data"
-            ]
-          },
-          "zynq_ultra_ps_e_0_pl_clk0": {
-            "ports": [
-              "ps_clk",
-              "DAC_CDC/s_aclk",
-              "ADC_CDC/m_aclk"
-            ]
-          }
-        }
-      },
       "xlslice_0": {
         "vlnv": "xilinx.com:ip:xlslice:1.0",
         "ip_revision": "4",
@@ -5264,8 +4942,8 @@
         "inst_hier_path": "proc_sys_reset_2"
       },
       "rnpg_pulse_gen_0": {
-        "vlnv": "gicm_udea:user:rnpg_pulse_gen:1.0",
-        "ip_revision": "4",
+        "vlnv": "gicm_udea:user:rnpg_pulse_gen:1.1",
+        "ip_revision": "2",
         "xci_name": "pulse_gen_bd_rnpg_pulse_gen_0_0",
         "xci_path": "ip\\pulse_gen_bd_rnpg_pulse_gen_0_0\\pulse_gen_bd_rnpg_pulse_gen_0_0.xci",
         "inst_hier_path": "rnpg_pulse_gen_0"
@@ -5328,22 +5006,9 @@
       }
     },
     "nets": {
-      "CDC_Dout": {
-        "ports": [
-          "CDC/adc_data_dpp",
-          "dacMux/x0"
-        ]
-      },
-      "CDC_dac_data": {
-        "ports": [
-          "CDC/dac_data",
-          "dac_data"
-        ]
-      },
       "aresetn_1": {
         "ports": [
           "proc_sys_reset_2/peripheral_aresetn",
-          "CDC/s_aresetn",
           "rnpg_pulse_gen_0/aresetn"
         ]
       },
@@ -5359,12 +5024,6 @@
           "rnpg_pulse_gen_0/prob_thr"
         ]
       },
-      "axi_gpio_2_gpio_io_o": {
-        "ports": [
-          "gpio_control/gpio_io_o1",
-          "dacMux/x3"
-        ]
-      },
       "clk_wiz_0_clk_out1": {
         "ports": [
           "clk_wiz_0/clk_out1",
@@ -5374,7 +5033,6 @@
       "clk_wiz_0_clk_out2": {
         "ports": [
           "clk_wiz_0/clk_out2",
-          "CDC/ps_clk",
           "proc_sys_reset_1/slowest_sync_clk",
           "zynq_ultra_ps_e_0/maxihpm0_lpd_aclk",
           "ps8_0_axi_periph/S00_ACLK",
@@ -5397,18 +5055,10 @@
       "clk_wiz_0_clk_out3": {
         "ports": [
           "clk_wiz_0/clk_out3",
-          "CDC/m_aclk",
-          "adc_clk",
           "dac_clk",
           "led_blink_0/clk",
           "proc_sys_reset_2/slowest_sync_clk",
           "rnpg_pulse_gen_0/clk"
-        ]
-      },
-      "dacMux_0_y": {
-        "ports": [
-          "dacMux/y",
-          "CDC/dac_data_mux"
         ]
       },
       "en_1": {
@@ -5427,6 +5077,12 @@
         "ports": [
           "gpio_control/gpio2_io_o2",
           "rnpg_pulse_gen_0/pulse_trig"
+        ]
+      },
+      "gpio_control_gpio_io_o1": {
+        "ports": [
+          "gpio_control/gpio_io_o1",
+          "dacMux/x2"
         ]
       },
       "gpio_control_gpio_io_o2": {
@@ -5458,19 +5114,12 @@
       "rnpg_pulse_gen_0_dac_out": {
         "ports": [
           "rnpg_pulse_gen_0/dac_out",
-          "dacMux/x4"
+          "dacMux/x0"
         ]
       },
       "rnpg_pulse_gen_0_ramp_test": {
         "ports": [
           "rnpg_pulse_gen_0/ramp_test",
-          "dacMux/x2"
-        ]
-      },
-      "s_axis_tdata_0_1": {
-        "ports": [
-          "adc_data",
-          "CDC/adc_data",
           "dacMux/x1"
         ]
       },
